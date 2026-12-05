@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-12-03T20:21:50+00:00",
+  "dataset": "LEVIR-CD, official test split, 256x256 crops (2,048 pairs, 0.5 m RGB). Source mirror: huggingface.co/datasets/ericyu/LEVIRCD_Cropped256 (imagery stored as JPEG).",
+  "test_crops": 2048,
+  "change_pixel_fraction": 0.0509,
+  "zero_shot": {
+    "params": {
+      "otsu_floor": 0.22,
+      "min_area_px": 30,
+      "calibrated_on": "300 train crops"
+    },
+    "pixel": {
+      "precision": 0.0969,
+      "recall": 0.1396,
+      "f1": 0.1144,
+      "iou": 0.0607,
+      "oa": 0.8899,
+      "tp": 954777,
+      "fp": 8894772,
+      "fn": 5882627,
+      "tn": 118485552
+    },
+    "building_object_recall": 0.0569
+  },
+  "trained": {
+    "model": "HistGradientBoostingClassifier (scikit-learn, CPU)",
+    "features": 107,
+    "train_crops": 900,
+    "train_pixels": 1081200,
+    "train_change_fraction": 0.188,
+    "fit_seconds": 329.8,
+    "decision_threshold": 0.5,
+    "min_area_px": 80,
+    "pixel_raw": {
+      "precision": 0.4522,
+      "recall": 0.5834,
+      "f1": 0.5095,
+      "iou": 0.3418,
+      "oa": 0.9428,
+      "tp": 3988983,
+      "fp": 4832943,
+      "fn": 2848421,
+      "tn": 122547381
+    },
+    "pixel": {
+      "precision": 0.5402,
+      "recall": 0.5294,
+      "f1": 0.5347,
+      "iou": 0.3649,
+      "oa": 0.9531,
+      "tp": 3619461,
+      "fp": 3080493,
+      "fn": 3217943,
+      "tn": 124299831
+    },
+    "building_object_recall": 0.5545
+  },
+  "no_change_crops": {
+    "crops": 1113,
+    "zero_fp_px": 4067583,
+    "post_fp_px": 456946,
+    "zero_crops_with_fp": 1020,
+    "post_crops_with_fp": 487
+  },
+  "runtime": {
+    "eval_seconds": 6262.8,
+    "ms_per_crop": 3058.0,
+    "total_seconds": 8022.2
+  },
+  "published_reference": [
+    {
+      "method": "FC-Siam-diff (2018)",
+      "precision": 0.8953,
+      "recall": 0.8331,
+      "f1": 0.8631,
+      "iou": 0.7592
+    },
+    {
+      "method": "BIT (2021)",
+      "precision": 0.8924,
+      "recall": 0.8937,
+      "f1": 0.8931,
+      "iou": 0.8068
+    },
+    {
+      "method": "ChangeFormer (2022)",
+      "precision": 0.9205,
+      "recall": 0.888,
+      "f1": 0.904,
+      "iou": 0.8248
+    }
+  ]
+}

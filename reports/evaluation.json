@@ -1,0 +1,328 @@
+{
+  "generated_at": "2026-12-03T10:19:16+00:00",
+  "version": "1.0.0",
+  "dataset": "ORBIT-EYE synthetic Sentinel-2 L2A archive (2 AOIs, 8 scenes, exact ground truth)",
+  "change_detection": {
+    "runs": [
+      {
+        "run": "CR-AOI-A-20260115-20260418",
+        "gt_change_px": 2132,
+        "precision": 1.0,
+        "recall": 0.2696998123827392,
+        "f1": 0.4248245289988918,
+        "iou": 0.2696998123827392,
+        "obj_tp": 6,
+        "obj_fp": 0,
+        "obj_fn": 1,
+        "naive_fp_px": 288716,
+        "fp_px": 0,
+        "naive_changed_px": 290846
+      },
+      {
+        "run": "CR-AOI-A-20260418-20260428",
+        "gt_change_px": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "iou": null,
+        "obj_tp": 0,
+        "obj_fp": 0,
+        "obj_fn": 0,
+        "naive_fp_px": 158085,
+        "fp_px": 0,
+        "naive_changed_px": 158085
+      },
+      {
+        "run": "CR-AOI-A-20260428-20260722",
+        "gt_change_px": 1787,
+        "precision": 0.9826589595375722,
+        "recall": 0.3281853281853282,
+        "f1": 0.492040520984081,
+        "iou": 0.32629558541266795,
+        "obj_tp": 3,
+        "obj_fp": 0,
+        "obj_fn": 0,
+        "naive_fp_px": 518600,
+        "fp_px": 9,
+        "naive_changed_px": 520167
+      },
+      {
+        "run": "CR-AOI-A-20260722-20261014",
+        "gt_change_px": 16249,
+        "precision": 0.992619926199262,
+        "recall": 0.8449956672443674,
+        "f1": 0.9128781229887075,
+        "iou": 0.8397201291711518,
+        "obj_tp": 4,
+        "obj_fp": 2,
+        "obj_fn": 0,
+        "naive_fp_px": 348199,
+        "fp_px": 58,
+        "naive_changed_px": 364423
+      },
+      {
+        "run": "CR-AOI-B-20260210-20260605",
+        "gt_change_px": 10909,
+        "precision": 0.9998715313463515,
+        "recall": 0.8504152097902098,
+        "f1": 0.9191072272083137,
+        "iou": 0.8503222986998799,
+        "obj_tp": 4,
+        "obj_fp": 0,
+        "obj_fn": 0,
+        "naive_fp_px": 269747,
+        "fp_px": 1,
+        "naive_changed_px": 280042
+      },
+      {
+        "run": "CR-AOI-B-20260605-20261101",
+        "gt_change_px": 11748,
+        "precision": 0.9396961792235691,
+        "recall": 0.8633864373325815,
+        "f1": 0.8999265246142543,
+        "iou": 0.818060379374833,
+        "obj_tp": 8,
+        "obj_fp": 3,
+        "obj_fn": 1,
+        "naive_fp_px": 468795,
+        "fp_px": 393,
+        "naive_changed_px": 480538
+      }
+    ],
+    "pixel_level": {
+      "precision": 0.9801754536853875,
+      "recall": 0.7815725405479546,
+      "f1": 0.8696796840719614,
+      "iou": 0.7694099378881988
+    },
+    "object_level": {
+      "precision": 0.8333333333333334,
+      "recall": 0.9259259259259259,
+      "f1": 0.8771929824561403,
+      "tp": 25,
+      "fp": 5,
+      "fn": 2
+    },
+    "per_category": {
+      "new_construction": {
+        "gt": 4,
+        "hit": 4,
+        "recall": 1.0
+      },
+      "road_expansion": {
+        "gt": 2,
+        "hit": 2,
+        "recall": 1.0
+      },
+      "water_contraction": {
+        "gt": 5,
+        "hit": 4,
+        "recall": 0.8
+      },
+      "vegetation_clearing": {
+        "gt": 1,
+        "hit": 1,
+        "recall": 1.0
+      },
+      "water_expansion": {
+        "gt": 9,
+        "hit": 8,
+        "recall": 0.8888888888888888
+      }
+    }
+  },
+  "false_alarm_suppression": {
+    "naive_false_positive_px": 2052142,
+    "orbiteye_false_positive_px": 461,
+    "false_alarm_reduction": 0.9997753566760975,
+    "no_change_pair": {
+      "run": "CR-AOI-A-20260418-20260428",
+      "false_objects_reported": 0,
+      "false_objects_review": 0,
+      "fp_px": 0,
+      "naive_fp_px": 158085,
+      "fp_rate": 0.0,
+      "naive_fp_rate": 0.268021
+    }
+  },
+  "retrieval": {
+    "text": {
+      "queries": [
+        {
+          "query": "Find water bodies",
+          "type": "cover",
+          "relevant": 33,
+          "returned": 50,
+          "p_at_5": 1.0,
+          "p_at_10": 1.0,
+          "r_at_10": 1.0,
+          "ap": 0.9071032909742587
+        },
+        {
+          "query": "Show forest",
+          "type": "cover",
+          "relevant": 61,
+          "returned": 50,
+          "p_at_5": 1.0,
+          "p_at_10": 1.0,
+          "r_at_10": 1.0,
+          "ap": 0.819672131147541
+        },
+        {
+          "query": "Urban areas next to the river",
+          "type": "cover",
+          "relevant": 6,
+          "returned": 50,
+          "p_at_5": 0.8,
+          "p_at_10": 0.6,
+          "r_at_10": 1.0,
+          "ap": 0.9107142857142857
+        },
+        {
+          "query": "Settlements and buildings",
+          "type": "cover",
+          "relevant": 19,
+          "returned": 50,
+          "p_at_5": 0.8,
+          "p_at_10": 0.9,
+          "r_at_10": 1.0,
+          "ap": 0.8829642688164768
+        },
+        {
+          "query": "Roads and highways",
+          "type": "cover",
+          "relevant": 51,
+          "returned": 50,
+          "p_at_5": 1.0,
+          "p_at_10": 1.0,
+          "r_at_10": 1.0,
+          "ap": 0.9411764705882353
+        },
+        {
+          "query": "Lakes and reservoirs",
+          "type": "cover",
+          "relevant": 16,
+          "returned": 25,
+          "p_at_5": 1.0,
+          "p_at_10": 1.0,
+          "r_at_10": 1.0,
+          "ap": 1.0
+        },
+        {
+          "query": "Find newly constructed buildings near rivers",
+          "type": "change",
+          "relevant": 3,
+          "returned": 7,
+          "p_at_5": 0.2,
+          "p_at_10": 0.14285714285714285,
+          "r_at_10": 0.3333333333333333,
+          "ap": 0.3333333333333333
+        },
+        {
+          "query": "Show locations where roads have expanded",
+          "type": "change",
+          "relevant": 17,
+          "returned": 3,
+          "p_at_5": 1.0,
+          "p_at_10": 1.0,
+          "r_at_10": 0.3,
+          "ap": 1.0
+        },
+        {
+          "query": "Identify where water bodies have contracted",
+          "type": "change",
+          "relevant": 21,
+          "returned": 2,
+          "p_at_5": 1.0,
+          "p_at_10": 1.0,
+          "r_at_10": 0.2,
+          "ap": 1.0
+        },
+        {
+          "query": "Where has flooding occurred?",
+          "type": "change",
+          "relevant": 18,
+          "returned": 2,
+          "p_at_5": 1.0,
+          "p_at_10": 1.0,
+          "r_at_10": 0.2,
+          "ap": 1.0
+        },
+        {
+          "query": "Where was forest cleared?",
+          "type": "change",
+          "relevant": 4,
+          "returned": 4,
+          "p_at_5": 0.25,
+          "p_at_10": 0.25,
+          "r_at_10": 0.25,
+          "ap": 0.08333333333333333
+        }
+      ],
+      "mean": {
+        "map": 0.8071179194461332,
+        "p_at_5": 0.8227272727272728,
+        "p_at_10": 0.8084415584415584
+      }
+    },
+    "image": {
+      "queries": 80,
+      "precision_at_10": 0.6325000000000001,
+      "recall_at_10": 0.6847649186256782
+    }
+  },
+  "qa_masks": {
+    "cloud": {
+      "precision": 0.9059815430647327,
+      "recall": 0.9768085226100494
+    },
+    "shadow": {
+      "precision": 0.859270082069137,
+      "recall": 0.8586294731610338
+    }
+  },
+  "registration": {
+    "scenes": 6,
+    "mean_abs_error_px": 0.1005308629635745,
+    "max_error_px": 0.1891013656603393,
+    "mean_abs_error_m": 1.005308629635745
+  },
+  "performance": {
+    "hardware": {
+      "platform": "Windows-11-10.0.26200-SP0",
+      "processor": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+      "cpu_count": 8,
+      "gpu_used": false
+    },
+    "software": {
+      "orbiteye": "1.0.0",
+      "python": "3.12.10",
+      "numpy": "2.5.5"
+    },
+    "archive": {
+      "scenes": 8,
+      "tiles": 1152,
+      "indexed_area_km2": 471.9,
+      "change_runs": 6
+    },
+    "scene_read_s": 0.079,
+    "qa_masking_s": 0.603,
+    "change_run_s": {
+      "mean": 5.74
+    },
+    "text_query_ms": {
+      "p50": 19.2,
+      "p95": 35.8
+    },
+    "similarity_query_ms": {
+      "p50": 0.4,
+      "p95": 0.4
+    },
+    "storage_mb": {
+      "original_imagery": 47.2,
+      "derived_products": 17.9,
+      "database_and_index": 1.2
+    },
+    "vector_backend": "numpy"
+  }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIT-EYE · Geospatial Intelligence Workspace</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">◉</span> ORBIT-EYE <small>Geospatial Intelligence Workspace</small></div>
+  <div class="status" id="sysStatus">connecting…</div>
+  <div class="offline">● OFFLINE MODE · no external services</div>
+</header>
+<nav class="rail" id="nav">
+  <button data-view="search" class="active">⌕<span>Search</span></button>
+  <button data-view="archive">▦<span>Archive</span></button>
+  <button data-view="change">◐<span>Change</span></button>
+  <button data-view="review">✓<span>Review</span><b id="reviewCount"></b></button>
+  <button data-view="discovery">✦<span>Discover</span></button>
+  <button data-view="evaluation">▤<span>Benchmarks</span></button>
+  <button data-view="provenance">⛓<span>Provenance</span></button>
+</nav>
+<main>
+  <!-- SEARCH -->
+  <section id="view-search" class="view active">
+    <div class="searchbar">
+      <input id="q" placeholder="Ask the archive… e.g. “newly constructed buildings near rivers”" autocomplete="off">
+      <button id="qGo" class="primary">Search</button>
+      <label class="upload">▲ Image query<input type="file" id="qImg" accept="image/*"></label>
+    </div>
+    <div class="chips" id="examples"></div>
+    <div class="filters">
+      <label>AOI <select id="fAoi"><option value="">All</option></select></label>
+      <label>From <input type="date" id="fFrom"></label>
+      <label>To <input type="date" id="fTo"></label>
+      <label><input type="checkbox" id="fClear"> cloud-free only</label>
+    </div>
+    <div id="parsed" class="parsed"></div>
+    <div id="results" class="grid"></div>
+  </section>
+
+  <!-- ARCHIVE -->
+  <section id="view-archive" class="view">
+    <div class="split">
+      <aside class="panel" id="sceneList"></aside>
+      <div class="panel grow">
+        <div class="toolbar">
+          <b id="sceneTitle">Select a scene</b>
+          <span class="seg" id="sceneMode">
+            <button data-m="rgb" class="on">True colour</button><button data-m="false">False colour</button>
+            <button data-m="ndvi">NDVI</button><button data-m="class">Land cover</button><button data-m="qa">QA mask</button>
+          </span>
+          <label><input type="checkbox" id="gridToggle" checked> tile grid</label>
+        </div>
+        <div class="viewer" id="sceneViewer"><img id="sceneImg" alt=""><canvas id="sceneGrid"></canvas><div class="coord" id="coord"></div></div>
+        <div class="legend" id="sceneLegend"></div>
+      </div>
+      <aside class="panel" id="tilePanel"><p class="muted">Click the image to inspect a tile.</p></aside>
+    </div>
+  </section>
+
+  <!-- CHANGE -->
+  <section id="view-change" class="view">
+    <div class="toolbar wrap">
+      <label>AOI <select id="cAoi"></select></label>
+      <label>Before <select id="cA"></select></label>
+      <label>After <select id="cB"></select></label>
+      <button class="primary" id="cRun">Run change analysis</button>
+      <span class="muted" id="cMsg"></span>
+    </div>
+    <div class="split">
+      <div class="panel grow">
+        <div class="toolbar">
+          <span class="seg" id="cLayer">
+            <button data-l="changes" class="on">Detected changes</button><button data-l="suppressed">Suppressed false alarms</button>
+            <button data-l="naive">Naive differencing</button><button data-l="class_a">Land cover (before)</button><button data-l="class_b">Land cover (after)</button>
+          </span>
+        </div>
+        <div class="compare" id="compare">
+          <img id="cImgA" alt=""><div class="clip" id="cClip"><img id="cImgB" alt=""></div>
+          <input type="range" id="cSwipe" min="0" max="100" value="50">
+          <span class="tag l" id="cTagA">before</span><span class="tag r" id="cTagB">after</span>
+        </div>
+        <div class="legend" id="cLegend"></div>
+      </div>
+      <aside class="panel side">
+        <h3>False-alarm suppression funnel</h3>
+        <div id="funnel"></div>
+        <h3>Change objects</h3>
+        <div id="cObjects" class="objlist"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="view-review" class="view">
+    <div class="toolbar wrap">
+      <span class="seg" id="rFilter">
+        <button data-s="review" class="on">Needs review</button><button data-s="reported">Reported</button>
+        <button data-s="suppressed">Suppressed</button><button data-s="">All</button>
+      </span>
+      <label>Analyst <input id="analyst" value="analyst-1" size="10"></label>
+      <span class="muted" id="rInfo"></span>
+    </div>
+    <div id="rList" class="cards"></div>
+  </section>
+
+  <!-- DISCOVERY -->
+  <section id="view-discovery" class="view">
+    <p class="muted">Unsupervised discovery: tiles are grouped by visual-spectral similarity (HDBSCAN). Click any example to find similar locations.</p>
+    <div id="clusters"></div>
+  </section>
+
+  <!-- EVALUATION -->
+  <section id="view-evaluation" class="view"><div id="evalBody"><p class="muted">Loading…</p></div></section>
+
+  <!-- PROVENANCE -->
+  <section id="view-provenance" class="view">
+    <div class="split">
+      <div class="panel grow">
+        <h3>System</h3><div id="sysInfo"></div>
+        <h3>Exports</h3>
+        <p><a class="btn" href="/api/export/changes.geojson">GeoJSON (all change objects)</a>
+           <a class="btn" href="/api/export/changes.csv">CSV</a>
+           <button class="btn" id="ingestBtn">Ingest new scenes from data/incoming</button></p>
+        <pre id="ingestLog" class="log hidden"></pre>
+        <h3>Scene processing history</h3>
+        <select id="provScene"></select> <button class="btn" id="verifyBtn">Verify integrity (SHA-256)</button> <span id="verifyMsg"></span>
+        <div id="provSteps"></div>
+      </div>
+      <aside class="panel side"><h3>Audit log</h3><div id="auditLog" class="audit"></div></aside>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="close" id="modalClose">×</button><div id="modalBody"></div></div></div>
+<script src="/static/app.js?v=1.0.1"></script>
+</body>
+</html>

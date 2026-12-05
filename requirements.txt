@@ -1,0 +1,16 @@
+# Core (pure Python wheels; no GDAL/PROJ/CUDA needed)
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.3      # PCA + HDBSCAN
+Pillow>=10
+fastapi>=0.110
+uvicorn>=0.27
+python-multipart>=0.0.9
+
+# Optional accelerators: used automatically when they import on the host
+# rasterio   (extra GeoTIFF codecs such as LZW/JPEG)
+# faiss-cpu  (vector index for very large archives)
+# open_clip_torch + local RemoteCLIP weights (open-vocabulary retrieval)
+
+# LEVIR-CD benchmark only (python run.py levir)
+# pyarrow>=14

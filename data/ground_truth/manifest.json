@@ -1,0 +1,106 @@
+[
+  {
+    "scene": "S2_SYN_AOI-A_20260115_L2A",
+    "aoi": "AOI-A",
+    "date": "2026-01-15",
+    "injected_shift_px": [
+      0.0,
+      0.0
+    ],
+    "illumination": 1.0,
+    "haze": 0.0,
+    "cloud_fraction": 0.0,
+    "shadow_fraction": 0.0
+  },
+  {
+    "scene": "S2_SYN_AOI-A_20260418_L2A",
+    "aoi": "AOI-A",
+    "date": "2026-04-18",
+    "injected_shift_px": [
+      0.0,
+      0.0
+    ],
+    "illumination": 1.04,
+    "haze": 0.2,
+    "cloud_fraction": 0.0265,
+    "shadow_fraction": 0.0184
+  },
+  {
+    "scene": "S2_SYN_AOI-A_20260428_L2A",
+    "aoi": "AOI-A",
+    "date": "2026-04-28",
+    "injected_shift_px": [
+      0.7,
+      1.4
+    ],
+    "illumination": 0.9,
+    "haze": 0.5,
+    "cloud_fraction": 0.1093,
+    "shadow_fraction": 0.0471
+  },
+  {
+    "scene": "S2_SYN_AOI-A_20260722_L2A",
+    "aoi": "AOI-A",
+    "date": "2026-07-22",
+    "injected_shift_px": [
+      1.6,
+      -2.3
+    ],
+    "illumination": 1.13,
+    "haze": 0.8,
+    "cloud_fraction": 0.2119,
+    "shadow_fraction": 0.0457
+  },
+  {
+    "scene": "S2_SYN_AOI-A_20261014_L2A",
+    "aoi": "AOI-A",
+    "date": "2026-10-14",
+    "injected_shift_px": [
+      0.0,
+      0.0
+    ],
+    "illumination": 0.96,
+    "haze": 0.1,
+    "cloud_fraction": 0.0156,
+    "shadow_fraction": 0.0127
+  },
+  {
+    "scene": "S2_SYN_AOI-B_20260210_L2A",
+    "aoi": "AOI-B",
+    "date": "2026-02-10",
+    "injected_shift_px": [
+      0.0,
+      0.0
+    ],
+    "illumination": 1.0,
+    "haze": 0.1,
+    "cloud_fraction": 0.0,
+    "shadow_fraction": 0.0
+  },
+  {
+    "scene": "S2_SYN_AOI-B_20260605_L2A",
+    "aoi": "AOI-B",
+    "date": "2026-06-05",
+    "injected_shift_px": [
+      -1.2,
+      0.8
+    ],
+    "illumination": 1.1,
+    "haze": 0.3,
+    "cloud_fraction": 0.0436,
+    "shadow_fraction": 0.0295
+  },
+  {
+    "scene": "S2_SYN_AOI-B_20261101_L2A",
+    "aoi": "AOI-B",
+    "date": "2026-11-01",
+    "injected_shift_px": [
+      0.5,
+      -0.9
+    ],
+    "illumination": 0.93,
+    "haze": 0.4,
+    "cloud_fraction": 0.1355,
+    "shadow_fraction": 0.065
+  }
+]
